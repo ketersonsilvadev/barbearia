@@ -149,13 +149,20 @@ h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
 
 .hero-foto {
   width: 100%;
-  max-width: 520px;
-  max-height: 80vh;
+  max-width: 560px;
+  max-height: 82vh;
   justify-self: end;
   object-fit: cover;
   object-position: center top;
-  border-radius: 16px;
-  box-shadow: 0 0 80px rgba(212, 21, 20, 0.25);
+  /* esfumaça as bordas da foto para ela se misturar com o fundo */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 28%),
+    linear-gradient(to bottom, #000 70%, transparent 100%);
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 28%),
+    linear-gradient(to bottom, #000 70%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 
 /* ========== 7. FAIXA ANIMADA ========== */
@@ -426,7 +433,7 @@ h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
   .menu a { padding: 18px 6vw; border-top: 1px solid var(--linha); }
 
   .hero { grid-template-columns: 1fr; min-height: auto; }
-  .hero-foto { justify-self: center; max-height: 70vh; }
+  .hero-foto { display: none; } /* no celular a foto some */
 
   .lista-servicos, .passos, .grade-galeria, .lista-equipe, .lista-depoimentos { grid-template-columns: 1fr; }
   .grade-galeria { grid-template-columns: 1fr 1fr; }
