@@ -147,7 +147,16 @@ h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
 
 .numeros strong { display: block; color: var(--branco); font-size: 1.6rem; line-height: 1.2; }
 
-.hero-foto { width: 100%; max-height: 80vh; object-fit: cover; border-radius: 16px; }
+.hero-foto {
+  width: 100%;
+  max-width: 520px;
+  max-height: 80vh;
+  justify-self: end;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 16px;
+  box-shadow: 0 0 80px rgba(212, 21, 20, 0.25);
+}
 
 /* ========== 7. FAIXA ANIMADA ========== */
 .faixa {
@@ -417,6 +426,7 @@ h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
   .menu a { padding: 18px 6vw; border-top: 1px solid var(--linha); }
 
   .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-foto { justify-self: center; max-height: 70vh; }
 
   .lista-servicos, .passos, .grade-galeria, .lista-equipe, .lista-depoimentos { grid-template-columns: 1fr; }
   .grade-galeria { grid-template-columns: 1fr 1fr; }
