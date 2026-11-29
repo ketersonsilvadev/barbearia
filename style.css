@@ -393,6 +393,7 @@ h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
 }
 
 .flutuante {
+  display: none; /* no computador o botão do topo já basta */
   position: fixed;
   right: 20px;
   bottom: 20px;
@@ -416,6 +417,7 @@ h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
 @media (max-width: 800px) {
   .menu-toggle { display: flex; margin-left: auto; }
   .btn-topo { display: none; }
+  .flutuante { display: block; } /* no celular aparece o botão flutuante */
 
   .menu {
     display: none;
