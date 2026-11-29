@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navalha 27 | Barbearia</title>
+  <meta name="description" content="Corte clássico, barba na navalha e hora marcada. Sem fila.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOPO / MENU -->
+  <header class="topo">
+    <a href="#inicio" class="logo">Navalha<span class="destaque">27</span></a>
+
+    <nav class="menu" id="menu" aria-label="Menu principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#depoimentos">Clientes</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+
+    <a href="#contato" class="btn-agendar btn-topo">Agendar</a>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-texto">
+        <p class="etiqueta">Barbearia clássica · Hora marcada</p>
+        <h1>
+          Barba,<br>
+          cabelo<br>
+          <span class="destaque">&amp; estilo</span>
+        </h1>
+        <p class="hero-sub">Corte clássico, barba na navalha e hora marcada. Sem fila.</p>
+
+        <div class="hero-acoes">
+          <a href="#contato" class="btn-agendar">Agendar horário</a>
+        </div>
+
+        <ul class="numeros">
+          <li><strong>+5</strong> anos de casa</li>
+          <li><strong>4,9★</strong> nota dos clientes</li>
+          <li><strong>0</strong> fila de espera</li>
+        </ul>
+      </div>
+
+      <img class="hero-foto" src="img/barbeiro.jpg" alt="Homem de barba feita na navalha, de perfil">
+    </section>
+
+    <!-- FAIXA ANIMADA -->
+    <div class="faixa" aria-hidden="true">
+      <div class="faixa-trilho">
+        <span>Corte</span><span>Barba</span><span>Navalha</span><span>Estilo</span><span>Corte</span><span>Barba</span><span>Navalha</span><span>Estilo</span>
+        <span>Corte</span><span>Barba</span><span>Navalha</span><span>Estilo</span><span>Corte</span><span>Barba</span><span>Navalha</span><span>Estilo</span>
+      </div>
+    </div>
+
+    <!-- SERVIÇOS -->
+    <section class="secao servicos" id="servicos">
+      <p class="etiqueta revelar">O que fazemos</p>
+      <h2 class="revelar">Serviços</h2>
+
+      <div class="lista-servicos">
+        <article class="servico revelar">
+          <span class="numero">01</span>
+          <h3>Corte de cabelo</h3>
+          <p>Clássico ou moderno, na tesoura ou na máquina.</p>
+          <p class="preco">R$ 40 <small>· 40 min</small></p>
+        </article>
+
+        <article class="servico revelar">
+          <span class="numero">02</span>
+          <h3>Barba na navalha</h3>
+          <p>Toalha quente, espuma e acabamento preciso.</p>
+          <p class="preco">R$ 30 <small>· 30 min</small></p>
+        </article>
+
+        <article class="servico revelar">
+          <span class="numero">03</span>
+          <h3>Cabelo + barba</h3>
+          <p>O combo completo em um único horário.</p>
+          <p class="preco">R$ 65 <small>· 1h10</small></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="secao como" id="como-funciona">
+      <p class="etiqueta revelar">Simples assim</p>
+      <h2 class="revelar">Como funciona</h2>
+
+      <ol class="passos">
+        <li class="revelar"><span>1</span><h3>Escolha o serviço</h3><p>Corte, barba ou os dois.</p></li>
+        <li class="revelar"><span>2</span><h3>Marque dia e hora</h3><p>Você confirma pelo WhatsApp.</p></li>
+        <li class="revelar"><span>3</span><h3>Chegue e curta</h3><p>Seu horário é só seu. Sem fila.</p></li>
+      </ol>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="secao galeria" id="galeria">
+      <p class="etiqueta revelar">Nosso trabalho</p>
+      <h2 class="revelar">Cortes que a gente faz</h2>
+
+      <!-- Troque cada .foto por uma <img> com seus trabalhos -->
+      <div class="grade-galeria">
+        <div class="foto revelar">Degradê</div>
+        <div class="foto revelar">Social</div>
+        <div class="foto revelar">Barba desenhada</div>
+        <div class="foto revelar">Navalhado</div>
+        <div class="foto revelar">Pompadour</div>
+        <div class="foto revelar">Barba cheia</div>
+      </div>
+    </section>
+
+    <!-- EQUIPE -->
+    <section class="secao equipe" id="equipe">
+      <p class="etiqueta revelar">Quem atende</p>
+      <h2 class="revelar">Nossa equipe</h2>
+
+      <div class="lista-equipe">
+        <article class="barbeiro revelar">
+          <div class="avatar">R</div>
+          <h3>Rafael</h3>
+          <p>Especialista em degradê e navalhado.</p>
+        </article>
+        <article class="barbeiro revelar">
+          <div class="avatar">M</div>
+          <h3>Marcos</h3>
+          <p>Mestre da barba na navalha.</p>
+        </article>
+        <article class="barbeiro revelar">
+          <div class="avatar">L</div>
+          <h3>Lucas</h3>
+          <p>Cortes clássicos e sociais.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="secao depoimentos" id="depoimentos">
+      <p class="etiqueta revelar">Quem já veio</p>
+      <h2 class="revelar">O que dizem os clientes</h2>
+
+      <div class="lista-depoimentos">
+        <blockquote class="depoimento revelar">
+          <p class="estrelas" aria-label="5 estrelas">★★★★★</p>
+          <p>"Cheguei na hora marcada e já fui atendido. Melhor barba que já fiz."</p>
+          <footer>João P.</footer>
+        </blockquote>
+        <blockquote class="depoimento revelar">
+          <p class="estrelas" aria-label="5 estrelas">★★★★★</p>
+          <p>"Agendei pelo WhatsApp em um minuto. Ambiente top e corte perfeito."</p>
+          <footer>Carlos M.</footer>
+        </blockquote>
+        <blockquote class="depoimento revelar">
+          <p class="estrelas" aria-label="5 estrelas">★★★★★</p>
+          <p>"A navalha com toalha quente é outro nível. Voltei no mês seguinte."</p>
+          <footer>Pedro H.</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="secao faq" id="faq">
+      <p class="etiqueta revelar">Tira-dúvidas</p>
+      <h2 class="revelar">Perguntas frequentes</h2>
+
+      <div class="lista-faq">
+        <details class="revelar">
+          <summary>Preciso agendar ou posso chegar direto?</summary>
+          <p>Atendemos com hora marcada para você não esperar. Se houver encaixe, atendemos sem agendamento.</p>
+        </details>
+        <details class="revelar">
+          <summary>Como funciona o desconto de primeiro corte?</summary>
+          <p>No primeiro atendimento você ganha 20% de desconto. É só avisar no agendamento.</p>
+        </details>
+        <details class="revelar">
+          <summary>Quais formas de pagamento?</summary>
+          <p>Pix, cartão de débito, crédito e dinheiro.</p>
+        </details>
+        <details class="revelar">
+          <summary>Posso remarcar meu horário?</summary>
+          <p>Pode sim. Avise com pelo menos 2 horas de antecedência pelo WhatsApp.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTATO / AGENDAMENTO -->
+    <section class="secao contato" id="contato">
+      <p class="etiqueta">Sua vez</p>
+      <h2>Agende seu horário</h2>
+      <p class="contato-sub">Escolha o serviço, o dia e a hora. Você confirma pelo WhatsApp.</p>
+
+      <form class="form-agenda" id="form-agenda">
+
+        <fieldset class="escolha-servico">
+          <legend>O que você quer fazer?</legend>
+
+          <label class="opcao">
+            <input type="radio" name="servico" value="Corte de cabelo" required>
+            <span>Corte de cabelo <small>R$ 40</small></span>
+          </label>
+
+          <label class="opcao">
+            <input type="radio" name="servico" value="Barba na navalha">
+            <span>Barba na navalha <small>R$ 30</small></span>
+          </label>
+
+          <label class="opcao">
+            <input type="radio" name="servico" value="Cabelo + barba">
+            <span>Cabelo + barba <small>R$ 65</small></span>
+          </label>
+        </fieldset>
+
+        <label for="nome">Seu nome</label>
+        <input type="text" id="nome" name="nome" placeholder="Como você se chama?" required>
+
+        <div class="linha-campos">
+          <div>
+            <label for="data">Dia</label>
+            <input type="date" id="data" name="data" required>
+          </div>
+          <div>
+            <label for="hora">Hora</label>
+            <input type="time" id="hora" name="hora" min="09:00" max="18:00" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-agendar">Agendar pelo WhatsApp</button>
+      </form>
+
+      <address>
+        Rua Exemplo, 123 - Centro<br>
+        Seg a Sáb, das 9h às 19h
+      </address>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <a href="#inicio" class="logo">Navalha<span class="destaque">27</span></a>
+    <p>&copy; 2026 Navalha 27. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Botão flutuante do WhatsApp -->
+  <a href="#contato" class="flutuante" aria-label="Agendar horário">Agendar</a>
+
+  <script src="script.js"></script>
+</body>
+</html>

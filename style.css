@@ -1,0 +1,432 @@
+/* ========== 1. VARIÁVEIS (paleta) ========== */
+:root {
+  --preto: #080808;
+  --prata: #CDCBCA;
+  --vermelho: #D41514;
+
+  --preto-claro: #141414;
+  --linha: #2a2a2a;
+  --branco: #ffffff;
+}
+
+/* ========== 2. RESET E BASE ========== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  background: var(--preto);
+  color: var(--prata);
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--vermelho);
+  outline-offset: 3px;
+}
+
+/* ========== 3. TÍTULOS E TEXTOS ========== */
+h1, h2, h3 { color: var(--prata); line-height: 1.05; letter-spacing: -0.02em; }
+
+h1 { font-size: clamp(3rem, 9vw, 6rem); font-weight: 900; text-transform: uppercase; }
+h2 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; margin-bottom: 40px; }
+h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+
+.destaque { color: var(--vermelho); }
+
+.etiqueta {
+  color: var(--vermelho);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* ========== 4. BOTÃO ========== */
+.btn-agendar {
+  display: inline-block;
+  background: var(--vermelho);
+  color: var(--branco);
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.btn-agendar:hover {
+  background: #e61f1e;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(212, 21, 20, 0.35);
+}
+
+/* ========== 5. TOPO / MENU ========== */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 6vw;
+  background: rgba(8, 8, 8, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--linha);
+}
+
+.logo { font-weight: 800; font-size: 1.15rem; color: var(--prata); }
+
+.menu { display: flex; gap: 28px; margin-left: auto; }
+.menu a { transition: color 0.2s; }
+.menu a:hover { color: var(--branco); }
+
+.btn-topo { padding: 10px 22px; }
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: 0;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--prata);
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ========== 6. HERO ========== */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  min-height: 90vh;
+  padding: 60px 6vw;
+  background: radial-gradient(ellipse at 80% 50%, rgba(212, 21, 20, 0.35), transparent 60%);
+}
+
+.hero-sub { max-width: 34ch; margin: 24px 0 32px; font-size: 1.1rem; }
+
+.hero-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+
+.selo {
+  border: 1px solid var(--vermelho);
+  color: var(--vermelho);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.numeros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--linha);
+  font-size: 0.9rem;
+}
+
+.numeros strong { display: block; color: var(--branco); font-size: 1.6rem; line-height: 1.2; }
+
+.hero-foto { width: 100%; max-height: 80vh; object-fit: cover; border-radius: 16px; }
+
+/* ========== 7. FAIXA ANIMADA ========== */
+.faixa {
+  overflow: hidden;
+  background: var(--vermelho);
+  color: var(--branco);
+  padding: 14px 0;
+  transform: rotate(-1deg);
+  margin: 20px -2vw;
+}
+
+.faixa-trilho {
+  display: flex;
+  width: max-content;
+  animation: correr 30s linear infinite;
+}
+
+.faixa-trilho span {
+  font-weight: 900;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0 28px;
+  white-space: nowrap;
+}
+
+.faixa-trilho span::after { content: "✂"; margin-left: 56px; opacity: 0.7; }
+
+@keyframes correr {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ========== 8. SEÇÕES (padrão) ========== */
+.secao { padding: 90px 6vw; }
+
+/* ========== 9. SERVIÇOS ========== */
+.lista-servicos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+.servico {
+  position: relative;
+  background: var(--preto-claro);
+  border: 1px solid var(--linha);
+  border-left: 4px solid var(--vermelho);
+  border-radius: 8px;
+  padding: 32px 28px;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.servico:hover { transform: translateY(-6px); border-color: var(--vermelho); }
+
+.numero {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--linha);
+}
+
+.preco { margin-top: 20px; color: var(--branco); font-weight: 800; font-size: 1.5rem; }
+.preco small { color: var(--prata); font-weight: 400; font-size: 0.9rem; }
+
+/* ========== 10. COMO FUNCIONA ========== */
+.como { background: var(--preto-claro); }
+
+.passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+
+.passos span {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: var(--vermelho);
+  color: var(--branco);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+/* ========== 11. GALERIA ========== */
+.grade-galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.foto {
+  display: flex;
+  align-items: flex-end;
+  min-height: 240px;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--linha);
+  background:
+    radial-gradient(ellipse at 70% 20%, rgba(212, 21, 20, 0.4), transparent 60%),
+    linear-gradient(160deg, #1c1c1c, #080808);
+  color: var(--branco);
+  font-weight: 700;
+  transition: transform 0.25s;
+}
+
+.foto:hover { transform: scale(1.02); }
+.grade-galeria img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+
+/* ========== 12. EQUIPE ========== */
+.equipe { background: var(--preto-claro); }
+
+.lista-equipe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+.barbeiro { text-align: center; padding: 32px 24px; border: 1px solid var(--linha); border-radius: 12px; background: var(--preto); }
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  border: 3px solid var(--vermelho);
+  background: var(--preto-claro);
+  color: var(--branco);
+  font-size: 2.2rem;
+  font-weight: 900;
+}
+
+/* ========== 13. DEPOIMENTOS ========== */
+.lista-depoimentos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+.depoimento {
+  padding: 28px;
+  background: var(--preto-claro);
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+}
+
+.estrelas { color: var(--vermelho); letter-spacing: 0.15em; margin-bottom: 12px; }
+.depoimento footer { margin-top: 16px; color: var(--branco); font-weight: 700; }
+
+/* ========== 14. FAQ ========== */
+.lista-faq { max-width: 760px; }
+
+.lista-faq details { border-bottom: 1px solid var(--linha); padding: 20px 0; }
+
+.lista-faq summary {
+  cursor: pointer;
+  color: var(--branco);
+  font-weight: 600;
+  font-size: 1.1rem;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lista-faq summary::-webkit-details-marker { display: none; }
+.lista-faq summary::after { content: "+"; color: var(--vermelho); font-size: 1.5rem; line-height: 1; }
+.lista-faq details[open] summary::after { content: "−"; }
+.lista-faq details p { margin-top: 12px; }
+
+/* ========== 15. CONTATO / FORMULÁRIO ========== */
+.contato { background: var(--preto-claro); text-align: center; }
+.contato-sub { margin: -16px 0 32px; }
+.contato address { margin-top: 32px; font-style: normal; }
+
+.form-agenda { max-width: 520px; margin: 0 auto; text-align: left; }
+.form-agenda fieldset { border: 0; margin-bottom: 24px; }
+
+.form-agenda legend,
+.form-agenda label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--branco); }
+
+.opcao { display: block; margin-bottom: 10px; }
+.opcao input { position: absolute; opacity: 0; }
+
+.opcao span {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  background: var(--preto);
+  color: var(--prata);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.opcao span small { font-size: 1rem; }
+
+.opcao input:checked + span {
+  border-color: var(--vermelho);
+  background: rgba(212, 21, 20, 0.15);
+  color: var(--branco);
+}
+
+.opcao input:focus-visible + span { outline: 3px solid var(--vermelho); outline-offset: 3px; }
+
+.form-agenda input[type="text"],
+.form-agenda input[type="date"],
+.form-agenda input[type="time"] {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  background: var(--preto);
+  color: var(--branco);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  font: inherit;
+  color-scheme: dark;
+}
+
+.form-agenda input:focus-visible { outline: 3px solid var(--vermelho); outline-offset: 2px; }
+
+.linha-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.form-agenda .btn-agendar { width: 100%; border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+
+/* ========== 16. RODAPÉ E BOTÃO FLUTUANTE ========== */
+.rodape {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 6vw;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--linha);
+}
+
+.flutuante {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 15;
+  background: var(--vermelho);
+  color: var(--branco);
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(212, 21, 20, 0.45);
+  transition: transform 0.2s;
+}
+
+.flutuante:hover { transform: translateY(-3px); }
+
+/* ========== 17. ANIMAÇÃO AO ROLAR ========== */
+.js .revelar { opacity: 0; transform: translateY(28px); transition: opacity 0.6s, transform 0.6s; }
+.js .revelar.visivel { opacity: 1; transform: none; }
+
+/* ========== 18. CELULAR ========== */
+@media (max-width: 800px) {
+  .menu-toggle { display: flex; margin-left: auto; }
+  .btn-topo { display: none; }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--preto);
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .menu.aberto { display: flex; }
+  .menu a { padding: 18px 6vw; border-top: 1px solid var(--linha); }
+
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+
+  .lista-servicos, .passos, .grade-galeria, .lista-equipe, .lista-depoimentos { grid-template-columns: 1fr; }
+  .grade-galeria { grid-template-columns: 1fr 1fr; }
+  .secao { padding: 64px 6vw; }
+}
+
+/* ========== 19. ACESSIBILIDADE ========== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .faixa-trilho { animation: none; }
+  .js .revelar { opacity: 1; transform: none; transition: none; }
+  .btn-agendar, .servico, .foto, .flutuante { transition: none; }
+}
