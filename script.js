@@ -1,5 +1,5 @@
 // Número da barbearia: 55 + DDD + número, só dígitos
-const WHATSAPP = "5500000000000";
+const WHATSAPP = "5534993362894";
 
 // Avisa o CSS que o JavaScript está funcionando
 document.documentElement.classList.add("js");
